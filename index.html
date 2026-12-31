@@ -107,7 +107,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
@@ -143,7 +143,7 @@
 
     .refresh-button {
       height: 33px;
-      padding: 0 13px;
+      padding: 0 12px;
       border: 1px solid rgba(255, 255, 255, .65);
       border-radius: 7px;
       background: rgba(0, 0, 0, .06);
@@ -199,7 +199,7 @@
     /* 학적 변동 예정 배너 (원본 디자인 유지 + 콤팩트 높이) */
     .pending-banner {
       display: grid;
-      grid-template-columns: minmax(340px, 1fr) 175px 175px;
+      grid-template-columns: minmax(340px, 1fr) 185px 185px;
       gap: 10px;
       align-items: center;
       margin-bottom: 10px;
@@ -365,6 +365,11 @@
       color: #124b88;
       font-size: 14.5px;
       font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .class-grid {
@@ -433,6 +438,17 @@
       background: #f4f7fa;
       font-weight: 900;
     }
+
+    .delta-badge {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .delta-badge.plus { background: #dcfce7; color: #166534; }
+    .delta-badge.minus { background: #fee2e2; color: #991b1b; }
 
     /* 학적 변동 현황 (원본 디자인 유지 + 한 화면 맞춤) */
     .movement-section { margin-top: 11px; }
@@ -607,6 +623,236 @@
       text-align: center;
     }
 
+    /* 관리자 전용 도구 바 & 전입·전출·정원외 관리 대장 (보기 모드에서는 완전히 숨김) */
+    .edit-toolbar {
+      display: none;
+      margin-bottom: 12px;
+      padding: 11px 15px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 9px;
+      font-size: 12.5px;
+      color: #78350f;
+    }
+    body.editing .edit-toolbar { display: block; }
+
+    .edit-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .edit-toolbar-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #92400e;
+    }
+
+    .edit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .edit-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #172840;
+      cursor: pointer;
+    }
+    .edit-btn:hover { background: #f1f5f9; }
+    .edit-btn.primary {
+      background: #0f8753;
+      border-color: #0c6e43;
+      color: #ffffff;
+    }
+    .edit-btn.primary:hover { background: #0c6e43; }
+    .edit-btn.blue {
+      background: #176fce;
+      border-color: #1258a8;
+      color: #ffffff;
+    }
+    .edit-btn.blue:hover { background: #1258a8; }
+    .edit-btn.danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .edit-meta-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #fcd34d;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .edit-diff-note {
+      margin-top: 7px;
+      padding: 5px 9px;
+      background: #fef3c7;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    /* 관리자 전용: 전입·전출·정원외 관리 대장 패널 */
+    .ledger-panel {
+      display: none;
+      margin-bottom: 12px;
+      padding: 13px 15px;
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      border-radius: 10px;
+    }
+    body.editing .ledger-panel { display: block; }
+
+    .ledger-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ledger-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0d417e;
+    }
+
+    .ledger-privacy-note {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .ledger-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: flex-end;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #d7e2ec;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lf-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .lf-input, .lf-select {
+      height: 29px;
+      padding: 2px 7px;
+      border: 1px solid #93c5fd;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #172840;
+      background: #ffffff;
+    }
+
+    .ledger-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .chip-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: #176fce;
+      border-color: #176fce;
+      color: #ffffff;
+    }
+
+    .ledger-table-wrap {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #d9e3ed;
+      border-radius: 6px;
+    }
+
+    .ledger-table th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #eef4fa;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-in { background: #dcf7e9; color: #087a46; }
+    .badge-out { background: #ffe5d5; color: #d44a00; }
+    .badge-exc { background: #eadbff; color: #6d1eaa; }
+    .badge-pending { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-done { background: #e0f2fe; color: #0369a1; }
+
+    .mini-act-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #172840;
+      cursor: pointer;
+      margin: 0 2px;
+    }
+    .mini-act-btn.complete { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+    .mini-act-btn.revert { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .mini-act-btn.del { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+
     .pw-error {
       margin: 6px 0 0;
       color: #d31342;
@@ -629,107 +875,29 @@
       border-color: #176fce;
     }
 
-    /* 담당자 수정 모드 전용 (평소 보기 모드에서는 완전히 숨김) */
-    .edit-toolbar {
-      display: none;
-      margin-bottom: 14px;
-      padding: 12px 16px;
-      background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      border-radius: 9px;
-      font-size: 12.5px;
-      color: #78350f;
-    }
-    body.editing .edit-toolbar { display: block; }
-
-    .edit-toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .edit-toolbar-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #92400e;
-    }
-
-    .edit-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .edit-btn {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 11px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #172840;
-      cursor: pointer;
-    }
-    .edit-btn:hover { background: #f1f5f9; }
-    .edit-btn.primary {
-      background: #0f8753;
-      border-color: #0c6e43;
-      color: #ffffff;
-    }
-    .edit-btn.primary:hover { background: #0c6e43; }
-    .edit-btn.danger {
-      color: #b91c1c;
-      border-color: #fecaca;
-    }
-
-    .edit-meta-bar {
-      margin-top: 9px;
-      padding-top: 9px;
-      border-top: 1px dashed #fcd34d;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      font-size: 12px;
-    }
-
-    .edit-diff-note {
-      margin-top: 8px;
-      padding: 6px 10px;
-      background: #fef3c7;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #92400e;
-    }
-
     input[type="number"].num-input {
-      width: 48px;
-      height: 22px;
+      width: 46px;
+      height: 20px;
       padding: 1px 3px;
       border: 1px solid #60a5fa;
       border-radius: 4px;
       text-align: center;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #172840;
       background: #ffffff;
     }
 
     input[type="number"].job-input {
-      width: 54px;
-      height: 26px;
-      margin-top: 4px;
+      width: 52px;
+      height: 24px;
+      margin-top: 3px;
       border: 1px solid #60a5fa;
       border-radius: 5px;
       text-align: center;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: #172840;
       background: #ffffff;
@@ -750,12 +918,12 @@
     .paste-mini-btn {
       display: none;
       position: absolute;
-      right: 7px;
+      right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      padding: 2px 7px;
+      padding: 1px 6px;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       border-radius: 4px;
       border: 1px solid rgba(0, 0, 0, 0.18);
@@ -842,7 +1010,7 @@
 
     .hidden { display: none !important; }
 
-    /* 원본 모바일 전용 규칙 (html.mobile-mode 100% 동일) */
+    /* 원본 모바일 전용 규칙 (600px 미만 스마트폰) */
     html.mobile-mode,
     html.mobile-mode body {
       width: 100% !important;
@@ -853,256 +1021,30 @@
       overflow-x: hidden !important;
     }
 
-    html.mobile-mode .header {
-      width: 100% !important;
-      height: auto !important;
-      min-height: 0 !important;
-    }
-
-    html.mobile-mode .header-inner {
-      width: 100% !important;
-      min-height: 0 !important;
-      padding: 12px 12px 10px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      gap: 4px !important;
-    }
-
-    html.mobile-mode .header-left {
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      gap: 2px !important;
-    }
-
-    html.mobile-mode .school-name {
-      justify-content: center !important;
-      gap: 6px !important;
-    }
-
+    html.mobile-mode .header { width: 100% !important; height: auto !important; min-height: 0 !important; }
+    html.mobile-mode .header-inner { width: 100% !important; min-height: 0 !important; padding: 12px 12px 10px !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 4px !important; }
+    html.mobile-mode .header-left { width: 100% !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2px !important; }
+    html.mobile-mode .school-name { justify-content: center !important; gap: 6px !important; }
     html.mobile-mode .school-year { font-size: 15px !important; }
     html.mobile-mode .school-main-name { font-size: 25px !important; }
     html.mobile-mode .app-title { font-size: 15px !important; color: #e4f1ff !important; }
+    html.mobile-mode .header-right { width: 100% !important; display: grid !important; grid-template-columns: 1fr auto !important; gap: 4px 8px !important; }
+    html.mobile-mode .slogan { grid-column: 1 / -1 !important; width: 100% !important; margin: 3px 0 !important; text-align: center !important; font-size: 32px !important; white-space: nowrap !important; }
+    html.mobile-mode .header-time { display: block !important; text-align: right !important; font-size: 10px !important; }
+    html.mobile-mode .header-actions { gap: 4px !important; }
+    html.mobile-mode .refresh-button { height: 30px !important; padding: 0 8px !important; font-size: 11px !important; }
+    html.mobile-mode .wrapper { width: 100% !important; min-width: 0 !important; max-width: 100% !important; margin: 0 !important; padding: 8px !important; }
+    html.mobile-mode .tabs { width: 100% !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 5px !important; margin-bottom: 8px !important; }
+    html.mobile-mode .tab-button { width: 100% !important; height: 43px !important; font-size: 15px !important; }
+    html.mobile-mode .pending-banner { width: 100% !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 7px !important; padding: 9px !important; margin-bottom: 9px !important; }
+    html.mobile-mode .pending-message { grid-column: 1 / -1 !important; gap: 9px !important; padding: 2px 4px 5px !important; }
+    html.mobile-mode .panel { width: 100% !important; margin: 0 0 9px !important; padding: 11px 9px !important; }
+    html.mobile-mode .student-cards,
+    html.mobile-mode .class-grid,
+    html.mobile-mode .movement-grid,
+    html.mobile-mode .staff-cards,
+    html.mobile-mode .staff-grid { width: 100% !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
 
-    html.mobile-mode .header-right {
-      width: 100% !important;
-      display: grid !important;
-      grid-template-columns: 1fr auto !important;
-      gap: 4px 8px !important;
-    }
-
-    html.mobile-mode .slogan {
-      grid-column: 1 / -1 !important;
-      width: 100% !important;
-      margin: 3px 0 !important;
-      text-align: center !important;
-      font-size: 32px !important;
-      white-space: nowrap !important;
-    }
-
-    html.mobile-mode .header-time {
-      display: block !important;
-      text-align: right !important;
-      font-size: 10px !important;
-    }
-
-    html.mobile-mode .header-actions {
-      gap: 5px !important;
-    }
-
-    html.mobile-mode .refresh-button {
-      height: 31px !important;
-      padding: 0 9px !important;
-      font-size: 11px !important;
-    }
-
-    html.mobile-mode .wrapper {
-      width: 100% !important;
-      min-width: 0 !important;
-      max-width: 100% !important;
-      margin: 0 !important;
-      padding: 8px !important;
-    }
-
-    html.mobile-mode .tabs {
-      width: 100% !important;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-      gap: 5px !important;
-      margin-bottom: 8px !important;
-    }
-
-    html.mobile-mode .tab-button {
-      width: 100% !important;
-      height: 43px !important;
-      font-size: 15px !important;
-    }
-
-    html.mobile-mode .pending-banner {
-      width: 100% !important;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-      gap: 7px !important;
-      padding: 9px !important;
-      margin-bottom: 9px !important;
-    }
-
-    html.mobile-mode .pending-message {
-      grid-column: 1 / -1 !important;
-      gap: 9px !important;
-      padding: 2px 4px 5px !important;
-    }
-
-    html.mobile-mode .bell { font-size: 27px !important; }
-    html.mobile-mode .pending-title { font-size: 17px !important; }
-    html.mobile-mode .pending-description { font-size: 11px !important; }
-
-    html.mobile-mode .pending-card {
-      min-width: 0 !important;
-      min-height: 62px !important;
-      padding: 5px 4px !important;
-      gap: 6px !important;
-    }
-
-    html.mobile-mode .round-icon {
-      width: 28px !important;
-      height: 28px !important;
-      font-size: 14px !important;
-    }
-
-    html.mobile-mode .pending-label { font-size: 11px !important; }
-    html.mobile-mode .pending-number { font-size: 17px !important; }
-    html.mobile-mode .pending-grade { font-size: 9px !important; }
-
-    html.mobile-mode .panel {
-      width: 100% !important;
-      min-width: 0 !important;
-      max-width: 100% !important;
-      margin: 0 0 9px !important;
-      padding: 11px 9px !important;
-    }
-
-    html.mobile-mode .section-title {
-      margin-bottom: 10px !important;
-      font-size: 18px !important;
-    }
-
-    html.mobile-mode #studentCards,
-    html.mobile-mode .student-cards {
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 9px !important;
-    }
-
-    html.mobile-mode .student-card {
-      width: 100% !important;
-      max-width: none !important;
-      min-width: 0 !important;
-      min-height: 95px !important;
-      flex: none !important;
-      padding: 12px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-    }
-
-    html.mobile-mode .student-label { font-size: 15px !important; }
-    html.mobile-mode .student-total { margin-top: 2px !important; font-size: 31px !important; }
-    html.mobile-mode .student-sex { margin-top: 4px !important; font-size: 13px !important; }
-
-    html.mobile-mode .class-section { width: 100% !important; margin-top: 17px !important; }
-    html.mobile-mode .class-section-title { margin-bottom: 9px !important; font-size: 17px !important; }
-
-    html.mobile-mode .class-grid {
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 14px !important;
-    }
-
-    html.mobile-mode .grade-box {
-      width: 100% !important;
-      min-width: 0 !important;
-      max-width: none !important;
-      flex: none !important;
-    }
-
-    html.mobile-mode .grade-heading { width: 100% !important; padding: 10px !important; font-size: 17px !important; }
-
-    html.mobile-mode .class-table {
-      width: 100% !important;
-      table-layout: fixed !important;
-    }
-
-    html.mobile-mode .class-table th,
-    html.mobile-mode .class-table td {
-      width: 25% !important;
-      height: 36px !important;
-      padding: 5px !important;
-      font-size: 14px !important;
-    }
-
-    html.mobile-mode .grade-total td { font-size: 14px !important; }
-
-    html.mobile-mode .movement-section { width: 100% !important; margin-top: 17px !important; }
-    html.mobile-mode .movement-grid {
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-
-    html.mobile-mode .status-box { width: 100% !important; max-width: none !important; flex: none !important; }
-    html.mobile-mode .status-heading { padding: 9px !important; font-size: 16px !important; }
-    html.mobile-mode .status-box table { width: 100% !important; table-layout: fixed !important; }
-    html.mobile-mode .status-box th,
-    html.mobile-mode .status-box td { height: 34px !important; font-size: 14px !important; }
-
-    html.mobile-mode .staff-cards {
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 8px !important;
-      margin-bottom: 9px !important;
-    }
-
-    html.mobile-mode .staff-card {
-      width: 100% !important;
-      min-height: 78px !important;
-      flex: none !important;
-      padding: 10px 12px !important;
-    }
-
-    html.mobile-mode .staff-icon { font-size: 27px !important; }
-    html.mobile-mode .staff-label { font-size: 14px !important; }
-    html.mobile-mode .staff-number { font-size: 28px !important; }
-
-    html.mobile-mode .staff-grid {
-      width: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 9px !important;
-    }
-
-    html.mobile-mode .staff-subtitle { font-size: 17px !important; }
-    html.mobile-mode .job-grid { width: 100% !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-    html.mobile-mode .job-item { min-height: 67px !important; padding: 5px 2px !important; }
-    html.mobile-mode .job-name { font-size: 12px !important; }
-    html.mobile-mode .job-count { font-size: 21px !important; }
-
-    html.mobile-mode .out-quota-note { margin-top: 9px !important; padding: 10px !important; font-size: 13px !important; }
-    html.mobile-mode .out-quota-note strong { display: block !important; margin-bottom: 2px !important; font-size: 13px !important; }
-    html.mobile-mode .out-quota-items { margin-left: 0 !important; font-size: 13px !important; }
-
-    html.mobile-mode .subject-wrap { width: 100% !important; overflow-x: auto !important; }
-    html.mobile-mode .subject-wrap table { width: 100% !important; table-layout: fixed !important; }
-    html.mobile-mode .subject-wrap th,
-    html.mobile-mode .subject-wrap td { padding: 5px 2px !important; font-size: 12px !important; }
-
-    /* 600px 이상 PC/창 축소 구간은 60%~100% 자동 비율 축소로 1화면 유지, 600px 미만 스마트폰만 모바일 모드 */
     @media screen and (max-width: 599px) {
       .student-cards, .class-grid, .movement-grid, .staff-cards, .staff-grid {
         grid-template-columns: 1fr;
@@ -1115,14 +1057,10 @@
       .fit-stage { height: auto !important; display: block !important; overflow: visible !important; }
       .fit-canvas { width: 100% !important; transform: none !important; }
       .wrapper { width: 100%; margin: 10px auto; }
-      .header-actions, .refresh-button, .edit-toolbar, .tabs, .paste-mini-btn, .modal-backdrop, .toast {
+      .header-actions, .refresh-button, .edit-toolbar, .ledger-panel, .tabs, .paste-mini-btn, .modal-backdrop, .toast {
         display: none !important;
       }
-      .header {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .panel, .student-card, .grade-box, .status-box, .staff-card, .pending-banner {
+      .header, .panel, .student-card, .grade-box, .status-box, .staff-card, .pending-banner {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
         break-inside: avoid;
@@ -1135,12 +1073,13 @@
 <body>
   <div id="app"></div>
 
-  <!-- 엑셀 반별 인원 붙여넣기 모달 -->
+  <!-- 엑셀 반별 기초 인원 붙여넣기 모달 -->
   <div id="pasteModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <h3 id="pasteModalTitle" class="modal-title">엑셀 반별 인원 붙여넣기</h3>
+      <h3 id="pasteModalTitle" class="modal-title">엑셀 반별 기초 인원 붙여넣기</h3>
       <p class="modal-desc">
-        엑셀에서 <b>남, 여</b> 2개 열(또는 <b>반, 남, 여</b>)을 복사해 아래에 붙여넣고 [적용]을 누르세요.
+        엑셀에서 <b>남, 여</b> 2개 열(또는 <b>반, 남, 여</b>)을 복사해 아래에 붙여넣고 [적용]을 누르세요.<br>
+        입력된 기초 인원에 <b>전입·전출·정원외 처리완료 내역이 자동 합산</b>됩니다.
       </p>
       <textarea id="pasteTextarea" class="modal-textarea" placeholder="14&#9;13&#10;15&#9;12&#10;..."></textarea>
       <div class="modal-actions">
@@ -1155,7 +1094,7 @@
     <div class="modal-box" style="max-width:360px;">
       <h3 class="modal-title">🔒 관리자 인증</h3>
       <p class="modal-desc">
-        현황 수정은 담당 관리자만 이용할 수 있습니다.<br>
+        현황 수정 및 전입·전출·정원외 관리는 담당 관리자만 이용할 수 있습니다.<br>
         관리자 비밀번호를 입력해 주세요.
       </p>
       <input type="password" id="adminPwInput" class="modal-input" placeholder="관리자 비밀번호 입력" autocomplete="off">
@@ -1192,15 +1131,13 @@
   <!-- 내장 현황 데이터 (담당자가 수정 후 '최신 index.html 저장'을 누르면 이 부분만 자동 갱신됩니다) -->
   <script id="app-data" type="application/json">
 {
-  "version": "2027.3",
-  "savedAt": 1798684800000,
+  "version": "2027.4",
+  "savedAt": 1798686000000,
   "adminHash": "b5f880062feeed82c0bec07c5d6523047cfd3b163b6ac5cbf71a9430698df45c",
   "schoolName": "신길중학교",
   "schoolYear": "2027학년도",
   "student": {
-    "pendingIn": { "count": 0, "grade": "예정 없음" },
-    "pendingOut": { "count": 0, "grade": "예정 없음" },
-    "grades": [
+    "baseGrades": [
       {
         "grade": 1,
         "classes": [
@@ -1239,23 +1176,7 @@
         ]
       }
     ],
-    "changes": {
-      "transferOut": [
-        { "grade": 1, "male": 0, "female": 0 },
-        { "grade": 2, "male": 0, "female": 0 },
-        { "grade": 3, "male": 0, "female": 0 }
-      ],
-      "transferIn": [
-        { "grade": 1, "male": 0, "female": 0 },
-        { "grade": 2, "male": 0, "female": 0 },
-        { "grade": 3, "male": 0, "female": 0 }
-      ],
-      "exception": [
-        { "grade": 1, "male": 0, "female": 0 },
-        { "grade": 2, "male": 0, "female": 0 },
-        { "grade": 3, "male": 0, "female": 0 }
-      ]
-    }
+    "records": []
   },
   "staff": {
     "jobs": [
@@ -1309,14 +1230,46 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'shingil_status_2027_v3';
+      const STORAGE_KEY = 'shingil_status_2027_v4';
+      const DESIGN_WIDTH = 1240;
+      const MIN_SCALE = 0.6;
+      const MOBILE_BREAKPOINT = 600;
+
+      const REASON_PRESETS = {
+        '전입': ['관내 전입', '타시도 전입', '재취학', '편입학', '귀국 전입', '기타 전입'],
+        '전출': ['관내 전출', '타시도 전출', '해외 출국(전출)', '대안학교 전출', '기타 전출'],
+        '정원외': [
+          '유예 (질병·발육)',
+          '유예 (미인정 유학)',
+          '면제 (해외이주·파견동행)',
+          '면제 (질병·장애)',
+          '장기결석 (정원외 관리)',
+          '정원외 복귀 (재취학)',
+          '기타 정원외'
+        ]
+      };
+
       let activeTab = 'student';
       let isEditing = false;
       let isAdminAuthenticated = false;
+      let ledgerFilter = '전체';
       let pasteTargetGrade = null;
       let toastTimer = null;
 
-      // file:// 로컬 실행 환경에서도 100% 동작하는 순수 JS SHA-256 해시
+      // 입력 폼 상태 유지
+      const formDraft = {
+        date: new Date().toISOString().slice(0, 10),
+        type: '전입',
+        status: '예정',
+        grade: 1,
+        classNo: 1,
+        gender: '남',
+        reason: '관내 전입',
+        applyToCurrent: true,
+        memo: ''
+      };
+
+      // 순수 JS SHA-256 (file:// 환경에서도 100% 동작)
       function sha256(str) {
         const utf8 = unescape(encodeURIComponent(str));
         const words = [];
@@ -1364,9 +1317,197 @@
         return H.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
       }
 
-      const DESIGN_WIDTH = 1240;
-      const MIN_SCALE = 0.6;
-      const MOBILE_BREAKPOINT = 600;
+      // 순수 JS 정식 .xlsx (OOXML ZIP, 다중 시트, 경고창 0개, 오프라인 100% 동작)
+      function buildXlsxUint8Array(sheets) {
+        const encoder = new TextEncoder();
+        const crcTable = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          crcTable[n] = c >>> 0;
+        }
+        function crc32(bytes) {
+          let c = 0xffffffff;
+          for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+          return (c ^ 0xffffffff) >>> 0;
+        }
+        function xmlEsc(v) {
+          return String(v == null ? '' : v)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function colLetter(idx) {
+          let s = '';
+          let n = idx + 1;
+          while (n > 0) {
+            const r = (n - 1) % 26;
+            s = String.fromCharCode(65 + r) + s;
+            n = Math.floor((n - 1) / 26);
+          }
+          return s;
+        }
+
+        function buildSheetXml(sheet) {
+          const colsXml = (sheet.colWidths || []).map((w, i) =>
+            `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`
+          ).join('');
+          const rowsXml = sheet.rows.map((rowObj, rIdx) => {
+            const rowNum = rIdx + 1;
+            const cells = Array.isArray(rowObj) ? rowObj : rowObj.cells;
+            const rowStyle = Array.isArray(rowObj) ? 0 : (rowObj.style || 0);
+            const cellsXml = cells.map((val, cIdx) => {
+              const ref = colLetter(cIdx) + rowNum;
+              const styleId = (val && typeof val === 'object' && 's' in val) ? val.s : rowStyle;
+              const rawVal = (val && typeof val === 'object' && 'v' in val) ? val.v : val;
+              if (rawVal === '' || rawVal == null) {
+                return `<c r="${ref}" s="${styleId}"/>`;
+              }
+              if (typeof rawVal === 'number' && !isNaN(rawVal)) {
+                return `<c r="${ref}" s="${styleId}"><v>${rawVal}</v></c>`;
+              }
+              return `<c r="${ref}" t="inlineStr" s="${styleId}"><is><t>${xmlEsc(rawVal)}</t></is></c>`;
+            }).join('');
+            return `<row r="${rowNum}" ht="${rowStyle === 1 ? 24 : 20}" customHeight="1">${cellsXml}</row>`;
+          }).join('');
+
+          return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+            `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+            (colsXml ? `<cols>${colsXml}</cols>` : '') +
+            `<sheetData>${rowsXml}</sheetData></worksheet>`;
+        }
+
+        // 스타일: 0=기본, 1=큰제목(파랑배경 흰굵음), 2=표헤더(연파랑 굵음), 3=합계행(연노랑 굵음), 4=일반셀테두리
+        const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="4">
+    <font><sz val="10"/><name val="맑은 고딕"/></font>
+    <font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font>
+    <font><b/><sz val="10"/><color rgb="FF0C477F"/><name val="맑은 고딕"/></font>
+    <font><b/><sz val="10"/><color rgb="FF172840"/><name val="맑은 고딕"/></font>
+  </fonts>
+  <fills count="5">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1D5E9E"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEAF2FA"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFFF7DF"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top>
+      <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="5">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('\n  ')}
+</Types>`;
+
+        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+        const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${sheets.map((s, i) => `<sheet name="${xmlEsc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('\n    ')}
+  </sheets>
+</workbook>`;
+
+        const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('\n  ')}
+  <Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+        const files = [
+          { name: '[Content_Types].xml', data: encoder.encode(contentTypesXml) },
+          { name: '_rels/.rels', data: encoder.encode(rootRelsXml) },
+          { name: 'xl/workbook.xml', data: encoder.encode(workbookXml) },
+          { name: 'xl/_rels/workbook.xml.rels', data: encoder.encode(wbRelsXml) },
+          { name: 'xl/styles.xml', data: encoder.encode(stylesXml) }
+        ];
+        sheets.forEach((s, i) => {
+          files.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: encoder.encode(buildSheetXml(s)) });
+        });
+
+        // ZIP 패킹 (Store 방식)
+        const parts = [];
+        const centralDir = [];
+        let offset = 0;
+
+        files.forEach((f) => {
+          const nameBytes = encoder.encode(f.name);
+          const crc = crc32(f.data);
+          const len = f.data.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lhv = new DataView(lh.buffer);
+          lhv.setUint32(0, 0x04034b50, true);
+          lhv.setUint16(4, 20, true);
+          lhv.setUint16(6, 0x0800, true); // UTF-8
+          lhv.setUint16(8, 0, true);      // STORE
+          lhv.setUint32(14, crc, true);
+          lhv.setUint32(18, len, true);
+          lhv.setUint32(22, len, true);
+          lhv.setUint16(26, nameBytes.length, true);
+          lh.set(nameBytes, 30);
+          parts.push(lh, f.data);
+
+          const cd = new Uint8Array(46 + nameBytes.length);
+          const cdv = new DataView(cd.buffer);
+          cdv.setUint32(0, 0x02014b50, true);
+          cdv.setUint16(4, 20, true);
+          cdv.setUint16(6, 20, true);
+          cdv.setUint16(8, 0x0800, true);
+          cdv.setUint16(10, 0, true);
+          cdv.setUint32(16, crc, true);
+          cdv.setUint32(20, len, true);
+          cdv.setUint32(24, len, true);
+          cdv.setUint16(28, nameBytes.length, true);
+          cdv.setUint32(42, offset, true);
+          cd.set(nameBytes, 46);
+          centralDir.push(cd);
+
+          offset += lh.length + len;
+        });
+
+        const cdSize = centralDir.reduce((a, b) => a + b.length, 0);
+        const eocd = new Uint8Array(22);
+        const eocdv = new DataView(eocd.buffer);
+        eocdv.setUint32(0, 0x06054b50, true);
+        eocdv.setUint16(8, files.length, true);
+        eocdv.setUint16(10, files.length, true);
+        eocdv.setUint32(12, cdSize, true);
+        eocdv.setUint32(16, offset, true);
+
+        const totalSize = offset + cdSize + eocd.length;
+        const out = new Uint8Array(totalSize);
+        let pos = 0;
+        parts.forEach((p) => { out.set(p, pos); pos += p.length; });
+        centralDir.forEach((c) => { out.set(c, pos); pos += c.length; });
+        out.set(eocd, pos);
+        return out;
+      }
 
       function applyViewportFit() {
         const vw = window.innerWidth;
@@ -1386,14 +1527,14 @@
           return;
         }
 
-        // 먼저 축소 해제 후 실제 콘텐츠 자연 높이 측정
         const baseWidth = vw >= DESIGN_WIDTH ? vw : DESIGN_WIDTH;
         canvas.style.width = baseWidth + 'px';
         canvas.style.transform = 'none';
         const naturalHeight = canvas.scrollHeight;
 
+        // 관리자 수정 모드(대장이 펼쳐진 상태)에서는 가로 비율만 60%~100% 맞추고 세로는 편하게 스크롤
         const scaleX = vw / baseWidth;
-        const scaleY = vh / Math.max(1, naturalHeight);
+        const scaleY = isEditing ? 1 : (vh / Math.max(1, naturalHeight));
         const rawScale = Math.min(1, scaleX, scaleY);
         const finalScale = Math.max(MIN_SCALE, rawScale);
 
@@ -1410,9 +1551,7 @@
         }
       }
 
-      window.addEventListener('resize', () => {
-        requestAnimationFrame(applyViewportFit);
-      });
+      window.addEventListener('resize', () => requestAnimationFrame(applyViewportFit));
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => requestAnimationFrame(applyViewportFit));
       }
@@ -1427,17 +1566,28 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
+      function normalizeState(raw) {
+        const s = deepClone(raw);
+        if (!s.student.baseGrades && s.student.grades) {
+          s.student.baseGrades = s.student.grades;
+        }
+        if (!Array.isArray(s.student.records)) {
+          s.student.records = [];
+        }
+        return s;
+      }
+
       function loadInitialState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed.savedAt === 'number' && parsed.savedAt > (EMBEDDED_DATA.savedAt || 0)) {
-              return parsed;
+              return normalizeState(parsed);
             }
           }
         } catch (e) {}
-        return deepClone(EMBEDDED_DATA);
+        return normalizeState(EMBEDDED_DATA);
       }
 
       let state = loadInitialState();
@@ -1473,22 +1623,124 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      // 전입·전출·정원외 건별 기록 → 기초 인원 + 변동 현황 + 예정 배너 100% 자동 연동 계산
+      function getRecordDelta(rec) {
+        if (rec.status !== '처리완료' || rec.applyToCurrent === false) return 0;
+        if (rec.type === '전입') return 1;
+        if (rec.type === '전출') return -1;
+        if (rec.type === '정원외') {
+          if (String(rec.reason || '').includes('복귀')) return 1;
+          return -1;
+        }
+        return 0;
       }
 
       function computeStudentStats() {
-        let totalMale = 0, totalFemale = 0;
-        const gradeTotals = state.student.grades.map((g) => {
-          let m = 0, f = 0;
-          g.classes.forEach((c) => {
-            m += toNum(c.male);
-            f += toNum(c.female);
-          });
-          totalMale += m;
-          totalFemale += f;
-          return { grade: g.grade, classCount: g.classes.length, male: m, female: f, total: m + f };
+        const records = state.student.records || [];
+
+        // 반별 변동량 맵 (key: "grade-classNo")
+        const deltaMap = {};
+        // 학년별 변동 현황 집계
+        const changes = {
+          transferOut: [1, 2, 3].map((g) => ({ grade: g, male: 0, female: 0 })),
+          transferIn: [1, 2, 3].map((g) => ({ grade: g, male: 0, female: 0 })),
+          exception: [1, 2, 3].map((g) => ({ grade: g, male: 0, female: 0 }))
+        };
+
+        // 예정 집계
+        const pendInGrades = { 1: 0, 2: 0, 3: 0 };
+        const pendOutGrades = { 1: 0, 2: 0, 3: 0 };
+        let pendInTotal = 0, pendOutTotal = 0;
+
+        records.forEach((rec) => {
+          const gIdx = toNum(rec.grade) - 1;
+          if (gIdx < 0 || gIdx > 2) return;
+          const isMale = rec.gender === '남';
+
+          if (rec.status === '예정') {
+            if (rec.type === '전입') {
+              pendInTotal++;
+              pendInGrades[rec.grade] = (pendInGrades[rec.grade] || 0) + 1;
+            } else if (rec.type === '전출') {
+              pendOutTotal++;
+              pendOutGrades[rec.grade] = (pendOutGrades[rec.grade] || 0) + 1;
+            }
+            return;
+          }
+
+          if (rec.status === '처리완료') {
+            if (rec.type === '전입') {
+              changes.transferIn[gIdx][isMale ? 'male' : 'female']++;
+            } else if (rec.type === '전출') {
+              changes.transferOut[gIdx][isMale ? 'male' : 'female']++;
+            } else if (rec.type === '정원외') {
+              // 정원외 복귀는 정원외 카운트에서 제외(-1 방지) 또는 별도 관리: 일반 정원외만 +1
+              if (!String(rec.reason || '').includes('복귀')) {
+                changes.exception[gIdx][isMale ? 'male' : 'female']++;
+              }
+            }
+
+            const d = getRecordDelta(rec);
+            if (d !== 0) {
+              const key = rec.grade + '-' + rec.classNo;
+              if (!deltaMap[key]) deltaMap[key] = { male: 0, female: 0 };
+              deltaMap[key][isMale ? 'male' : 'female'] += d;
+            }
+          }
         });
-        return { totalMale, totalFemale, total: totalMale + totalFemale, gradeTotals };
+
+        function formatPendingGradeText(map) {
+          const parts = [1, 2, 3].filter((g) => map[g] > 0).map((g) => g + '학년 ' + map[g] + '명');
+          return parts.length ? parts.join(' · ') : '예정 없음';
+        }
+
+        let totalMale = 0, totalFemale = 0;
+        const computedGrades = state.student.baseGrades.map((g) => {
+          let gm = 0, gf = 0;
+          const classes = g.classes.map((c) => {
+            const baseM = toNum(c.male);
+            const baseF = toNum(c.female);
+            const dm = (deltaMap[g.grade + '-' + c.classNo] || {}).male || 0;
+            const df = (deltaMap[g.grade + '-' + c.classNo] || {}).female || 0;
+            const curM = Math.max(0, baseM + dm);
+            const curF = Math.max(0, baseF + df);
+            gm += curM;
+            gf += curF;
+            return {
+              classNo: c.classNo,
+              baseMale: baseM,
+              baseFemale: baseF,
+              deltaMale: dm,
+              deltaFemale: df,
+              male: curM,
+              female: curF,
+              total: curM + curF
+            };
+          });
+          totalMale += gm;
+          totalFemale += gf;
+          return {
+            grade: g.grade,
+            classCount: classes.length,
+            male: gm,
+            female: gf,
+            total: gm + gf,
+            classes
+          };
+        });
+
+        return {
+          totalMale,
+          totalFemale,
+          total: totalMale + totalFemale,
+          computedGrades,
+          changes,
+          pendingIn: { count: pendInTotal, gradeText: formatPendingGradeText(pendInGrades) },
+          pendingOut: { count: pendOutTotal, gradeText: formatPendingGradeText(pendOutGrades) }
+        };
       }
 
       function computeStaffStats() {
@@ -1518,26 +1770,275 @@
         };
       }
 
+      function downloadExcelWorkbook() {
+        const st = computeStudentStats();
+        const sf = computeStaffStats();
+        const records = state.student.records || [];
+
+        // 시트 1: 학적현황요약
+        const s1Rows = [
+          { style: 1, cells: [state.schoolYear + ' ' + state.schoolName + ' 학적 현황 요약 (조회: ' + formatNow() + ')', '', '', '', ''] },
+          { style: 0, cells: [] },
+          { style: 2, cells: ['학적 변동 예정', '인원(명)', '예정 학년', '비고'] },
+          { style: 4, cells: ['전입 예정', st.pendingIn.count, st.pendingIn.gradeText, '현재 현원 미포함'] },
+          { style: 4, cells: ['전출 예정', st.pendingOut.count, st.pendingOut.gradeText, '현재 현원 미포함'] },
+          { style: 0, cells: [] },
+          { style: 2, cells: ['학년 구분', '학급 수', '남', '여', '계'] },
+          ...st.computedGrades.map((g) => ({ style: 4, cells: [g.grade + '학년', g.classCount, g.male, g.female, g.total] })),
+          { style: 3, cells: ['전교 현원', st.computedGrades.reduce((a, g) => a + g.classCount, 0), st.totalMale, st.totalFemale, st.total] },
+          { style: 0, cells: [] }
+        ];
+
+        const moveSpecs = [
+          { title: '전출 현황', list: st.changes.transferOut },
+          { title: '전입 현황', list: st.changes.transferIn },
+          { title: '정원외 현황', list: st.changes.exception }
+        ];
+        moveSpecs.forEach((ms) => {
+          let mSum = 0, fSum = 0;
+          s1Rows.push({ style: 2, cells: [ms.title + ' (구분)', '남', '여', '계'] });
+          ms.list.forEach((item) => {
+            mSum += item.male; fSum += item.female;
+            s1Rows.push({ style: 4, cells: [item.grade + '학년', item.male, item.female, item.male + item.female] });
+          });
+          s1Rows.push({ style: 3, cells: ['전교생 합계', mSum, fSum, mSum + fSum] });
+          s1Rows.push({ style: 0, cells: [] });
+        });
+
+        // 시트 2: 반별현원
+        const s2Rows = [
+          { style: 1, cells: [state.schoolYear + ' 학년·반별 현재 현원 (기초 인원 + 전입·전출·정원외 자동 반영)', '', '', '', '', '', '', ''] },
+          { style: 2, cells: ['학년', '반', '기초(남)', '기초(여)', '변동(남)', '변동(여)', '현재(남)', '현재(여)', '현재(계)'] }
+        ];
+        st.computedGrades.forEach((g) => {
+          g.classes.forEach((c) => {
+            s2Rows.push({
+              style: 4,
+              cells: [g.grade + '학년', c.classNo + '반', c.baseMale, c.baseFemale, c.deltaMale, c.deltaFemale, c.male, c.female, c.total]
+            });
+          });
+          s2Rows.push({
+            style: 3,
+            cells: [
+              g.grade + '학년 합계', g.classCount + '학급',
+              g.classes.reduce((a, c) => a + c.baseMale, 0),
+              g.classes.reduce((a, c) => a + c.baseFemale, 0),
+              g.classes.reduce((a, c) => a + c.deltaMale, 0),
+              g.classes.reduce((a, c) => a + c.deltaFemale, 0),
+              g.male, g.female, g.total
+            ]
+          });
+        });
+
+        // 시트 3: 전입전출_정원외대장
+        const s3Rows = [
+          { style: 1, cells: [state.schoolYear + ' 전입·전출·정원외 처리 대장 (개인정보 제외 집계용)', '', '', '', '', '', '', '', ''] },
+          { style: 2, cells: ['번호', '변동일', '구분', '처리상태', '학년', '반', '성별', '사유', '현원반영', '비고'] }
+        ];
+        if (records.length === 0) {
+          s3Rows.push({ style: 4, cells: ['-', '-', '등록된 내역 없음', '-', '-', '-', '-', '-', '-', '-'] });
+        } else {
+          records.forEach((r, i) => {
+            const d = getRecordDelta(r);
+            const deltaText = r.status === '예정' ? '미포함(예정)' : (d > 0 ? '+1' : (d < 0 ? '-1' : '미반영'));
+            s3Rows.push({
+              style: 4,
+              cells: [i + 1, r.date || '', r.type, r.status, r.grade + '학년', r.classNo + '반', r.gender, r.reason || '', deltaText, r.memo || '']
+            });
+          });
+        }
+
+        // 시트 4: 교직원현황
+        const s4Rows = [
+          { style: 1, cells: [state.schoolYear + ' ' + state.schoolName + ' 교직원 현황', '', '', ''] },
+          { style: 2, cells: ['구분', '인원(명)', '비고'] },
+          { style: 3, cells: ['전체 교직원', sf.total, '교원 + 직원 (정원외 별도)'] },
+          { style: 4, cells: ['교원', sf.teachers, '교장·교감 포함'] },
+          { style: 4, cells: ['직원', sf.employees, '행정·급식·지원'] },
+          { style: 0, cells: [] },
+          { style: 2, cells: ['직종 구분', '직종명', '인원(명)'] },
+          ...state.staff.jobs.map((j) => ({ style: 4, cells: [j.type === 'teacher' ? '교원' : '직원', j.name, toNum(j.count)] })),
+          ...state.staff.outOfQuota.map((o) => ({ style: 4, cells: ['정원외', o.name, toNum(o.count)] })),
+          { style: 0, cells: [] },
+          { style: 2, cells: ['교과', '남', '여', '계'] },
+          ...state.staff.subjects.map((s) => ({ style: 4, cells: [s.name, toNum(s.male), toNum(s.female), toNum(s.male) + toNum(s.female)] })),
+          { style: 3, cells: ['교과 합계', sf.subjMale, sf.subjFemale, sf.subjTotal] }
+        ];
+
+        const bytes = buildXlsxUint8Array([
+          { name: '학적현황요약', colWidths: [18, 12, 24, 20, 12], rows: s1Rows },
+          { name: '반별현원', colWidths: [12, 10, 11, 11, 11, 11, 11, 11, 11], rows: s2Rows },
+          { name: '전입전출_정원외대장', colWidths: [7, 13, 10, 11, 8, 8, 7, 24, 13, 22], rows: s3Rows },
+          { name: '교직원현황', colWidths: [16, 18, 12, 12], rows: s4Rows }
+        ]);
+
+        const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = state.schoolYear + '_' + state.schoolName + '_학적교직원현황_' + new Date().toISOString().slice(0, 10) + '.xlsx';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('정식 엑셀 파일(.xlsx · 4개 시트)이 다운로드되었습니다!');
+      }
+
+      function renderLedgerPanel() {
+        const records = state.student.records || [];
+        const classCountForDraft = (state.student.baseGrades[formDraft.grade - 1] || { classes: [] }).classes.length || 7;
+        if (formDraft.classNo > classCountForDraft) formDraft.classNo = 1;
+
+        const reasons = REASON_PRESETS[formDraft.type] || ['기타'];
+        const isCustomReason = !reasons.includes(formDraft.reason);
+
+        const filtered = records.filter((r) => {
+          if (ledgerFilter === '전체') return true;
+          if (ledgerFilter === '예정' || ledgerFilter === '처리완료') return r.status === ledgerFilter;
+          return r.type === ledgerFilter;
+        });
+
+        const rowsHtml = filtered.length === 0
+          ? `<tr><td colspan="9" style="padding:14px;color:#64748b;">등록된 전입·전출·정원외 내역이 없습니다. 위 입력 칸에서 추가하면 학적 현황판에 즉시 연동됩니다.</td></tr>`
+          : filtered.map((r) => {
+              const typeBadge = r.type === '전입' ? 'badge-in' : (r.type === '전출' ? 'badge-out' : 'badge-exc');
+              const statusBadge = r.status === '예정' ? 'badge-pending' : 'badge-done';
+              const d = getRecordDelta(r);
+              const effectText = r.status === '예정'
+                ? '예정배너 표시'
+                : (d > 0 ? '반 현원 +1' : (d < 0 ? '반 현원 -1' : '현원 미반영'));
+
+              return `
+                <tr>
+                  <td>${escapeHtml(r.date || '')}</td>
+                  <td><span class="badge ${typeBadge}">${escapeHtml(r.type)}</span></td>
+                  <td><span class="badge ${statusBadge}">${escapeHtml(r.status)}</span></td>
+                  <td>${r.grade}학년 ${r.classNo}반</td>
+                  <td>${escapeHtml(r.gender)}</td>
+                  <td style="text-align:left;">${escapeHtml(r.reason || '')}</td>
+                  <td>${effectText}</td>
+                  <td style="text-align:left;">${escapeHtml(r.memo || '')}</td>
+                  <td style="white-space:nowrap;">
+                    ${r.status === '예정'
+                      ? `<button type="button" class="mini-act-btn complete" data-action="toggle-rec-status" data-id="${escapeHtml(r.id)}">✓ 처리완료</button>`
+                      : `<button type="button" class="mini-act-btn revert" data-action="toggle-rec-status" data-id="${escapeHtml(r.id)}">↺ 예정으로</button>`}
+                    <button type="button" class="mini-act-btn del" data-action="delete-rec" data-id="${escapeHtml(r.id)}">삭제</button>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+
+        return `
+          <div class="ledger-panel">
+            <div class="ledger-header">
+              <div class="ledger-title">📋 전입 · 전출 · 정원외 처리 관리 대장 (등록 즉시 아래 학적 현황판에 자동 연동)</div>
+              <span class="ledger-privacy-note">⚠️ 공개 사이트이므로 학생 실명·연락처는 절대 입력하지 마세요</span>
+            </div>
+
+            <div class="ledger-form">
+              <label class="lf-group">변동일
+                <input type="date" class="lf-input" id="lfDate" value="${escapeHtml(formDraft.date)}">
+              </label>
+              <label class="lf-group">구분
+                <select class="lf-select" id="lfType">
+                  <option value="전입" ${formDraft.type === '전입' ? 'selected' : ''}>전입</option>
+                  <option value="전출" ${formDraft.type === '전출' ? 'selected' : ''}>전출</option>
+                  <option value="정원외" ${formDraft.type === '정원외' ? 'selected' : ''}>정원외</option>
+                </select>
+              </label>
+              <label class="lf-group">처리 상태
+                <select class="lf-select" id="lfStatus">
+                  <option value="예정" ${formDraft.status === '예정' ? 'selected' : ''}>예정 (배너 표시)</option>
+                  <option value="처리완료" ${formDraft.status === '처리완료' ? 'selected' : ''}>처리완료 (현원 반영)</option>
+                </select>
+              </label>
+              <label class="lf-group">학년
+                <select class="lf-select" id="lfGrade">
+                  <option value="1" ${formDraft.grade === 1 ? 'selected' : ''}>1학년</option>
+                  <option value="2" ${formDraft.grade === 2 ? 'selected' : ''}>2학년</option>
+                  <option value="3" ${formDraft.grade === 3 ? 'selected' : ''}>3학년</option>
+                </select>
+              </label>
+              <label class="lf-group">반
+                <select class="lf-select" id="lfClass">
+                  ${Array.from({ length: classCountForDraft }, (_, i) => i + 1).map((cn) =>
+                    `<option value="${cn}" ${formDraft.classNo === cn ? 'selected' : ''}>${cn}반</option>`
+                  ).join('')}
+                </select>
+              </label>
+              <label class="lf-group">성별
+                <select class="lf-select" id="lfGender">
+                  <option value="남" ${formDraft.gender === '남' ? 'selected' : ''}>남</option>
+                  <option value="여" ${formDraft.gender === '여' ? 'selected' : ''}>여</option>
+                </select>
+              </label>
+              <label class="lf-group">사유 (정원외 사유 포함)
+                <select class="lf-select" id="lfReason" style="min-width:155px;">
+                  ${reasons.map((rs) => `<option value="${escapeHtml(rs)}" ${formDraft.reason === rs ? 'selected' : ''}>${escapeHtml(rs)}</option>`).join('')}
+                  <option value="__custom__" ${isCustomReason ? 'selected' : ''}>직접 입력...</option>
+                </select>
+              </label>
+              ${isCustomReason ? `
+                <label class="lf-group">직접 입력 사유
+                  <input type="text" class="lf-input" id="lfReasonCustom" style="width:130px;" value="${escapeHtml(formDraft.reason)}" placeholder="사유 입력">
+                </label>
+              ` : ''}
+              <label class="lf-group" style="flex-direction:row;align-items:center;gap:4px;height:29px;padding:0 4px;">
+                <input type="checkbox" id="lfApply" ${formDraft.applyToCurrent ? 'checked' : ''}>
+                현원 자동반영
+              </label>
+              <label class="lf-group">비고 (실명 금지)
+                <input type="text" class="lf-input" id="lfMemo" style="width:125px;" value="${escapeHtml(formDraft.memo)}" placeholder="예: 3월 중순 예정">
+              </label>
+              <button type="button" class="edit-btn blue" style="height:29px;" data-action="add-record">+ 내역 추가</button>
+            </div>
+
+            <div class="ledger-filters">
+              <div class="filter-chips">
+                ${['전체', '예정', '처리완료', '전입', '전출', '정원외'].map((f) =>
+                  `<button type="button" class="chip-btn ${ledgerFilter === f ? 'active' : ''}" data-action="filter-ledger" data-filter="${f}">${f}</button>`
+                ).join('')}
+              </div>
+              <span style="color:#475569;font-weight:700;">표시 ${filtered.length}건 / 전체 ${records.length}건</span>
+            </div>
+
+            <div class="ledger-table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>변동일</th><th>구분</th><th>상태</th><th>학년·반</th><th>성별</th><th>사유</th><th>연동 결과</th><th>비고</th><th>관리</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
       function render() {
         const st = computeStudentStats();
         const sf = computeStaffStats();
         document.body.classList.toggle('editing', isEditing);
 
-        const pIn = state.student.pendingIn;
-        const pOut = state.student.pendingOut;
-
-        // 학년별 반별 표
-        const gradeBoxesHtml = state.student.grades.map((g, gi) => {
-          const gt = st.gradeTotals[gi];
+        // 학년별 반별 표 (보기 모드: 최종 현원 / 관리자 모드: 기초 인원 입력 + 자동 변동 뱃지 표시)
+        const gradeBoxesHtml = st.computedGrades.map((g, gi) => {
           const rows = g.classes.map((c, ci) => {
-            const m = toNum(c.male);
-            const f = toNum(c.female);
+            const dmBadge = c.deltaMale !== 0
+              ? `<span class="delta-badge ${c.deltaMale > 0 ? 'plus' : 'minus'}">${c.deltaMale > 0 ? '+' : ''}${c.deltaMale}</span>` : '';
+            const dfBadge = c.deltaFemale !== 0
+              ? `<span class="delta-badge ${c.deltaFemale > 0 ? 'plus' : 'minus'}">${c.deltaFemale > 0 ? '+' : ''}${c.deltaFemale}</span>` : '';
+
             return `
               <tr>
                 <td>${c.classNo}반</td>
-                <td>${isEditing ? `<input type="number" min="0" class="num-input" data-path="grade" data-gi="${gi}" data-ci="${ci}" data-gender="male" value="${m}">` : m}</td>
-                <td>${isEditing ? `<input type="number" min="0" class="num-input" data-path="grade" data-gi="${gi}" data-ci="${ci}" data-gender="female" value="${f}">` : f}</td>
-                <td><strong>${m + f}</strong></td>
+                <td>${isEditing
+                  ? `<input type="number" min="0" class="num-input" data-path="grade" data-gi="${gi}" data-ci="${ci}" data-gender="male" value="${c.baseMale}" title="기초 인원 (변동 ${c.deltaMale >= 0 ? '+' : ''}${c.deltaMale} → 현재 ${c.male})">${dmBadge}`
+                  : c.male}</td>
+                <td>${isEditing
+                  ? `<input type="number" min="0" class="num-input" data-path="grade" data-gi="${gi}" data-ci="${ci}" data-gender="female" value="${c.baseFemale}" title="기초 인원 (변동 ${c.deltaFemale >= 0 ? '+' : ''}${c.deltaFemale} → 현재 ${c.female})">${dfBadge}`
+                  : c.female}</td>
+                <td><strong>${c.total}</strong></td>
               </tr>
             `;
           }).join('');
@@ -1551,15 +2052,15 @@
               <div id="grade${g.grade}Classes">
                 <table class="class-table">
                   <thead>
-                    <tr><th>반</th><th>남</th><th>여</th><th>계</th></tr>
+                    <tr><th>반</th><th>${isEditing ? '남(기초)' : '남'}</th><th>${isEditing ? '여(기초)' : '여'}</th><th>계(현재)</th></tr>
                   </thead>
                   <tbody>
                     ${rows}
                     <tr class="grade-total">
                       <td>합계</td>
-                      <td>${gt.male}</td>
-                      <td>${gt.female}</td>
-                      <td><strong>${gt.total}</strong></td>
+                      <td>${g.male}</td>
+                      <td>${g.female}</td>
+                      <td><strong>${g.total}</strong></td>
                     </tr>
                   </tbody>
                 </table>
@@ -1568,7 +2069,7 @@
           `;
         }).join('');
 
-        // 학적 변동 현황 표
+        // 학적 변동 현황 표 (대장 처리완료 내역에서 100% 자동 집계!)
         const movementDefs = [
           { key: 'transferOut', boxClass: 'out', title: '전출 현황', id: 'outgoingTable' },
           { key: 'transferIn', boxClass: 'in', title: '전입 현황', id: 'incomingTable' },
@@ -1576,19 +2077,17 @@
         ];
 
         const movementBoxesHtml = movementDefs.map((def) => {
-          const list = state.student.changes[def.key];
+          const list = st.changes[def.key];
           let sumM = 0, sumF = 0;
-          const rows = list.map((item, idx) => {
-            const m = toNum(item.male);
-            const f = toNum(item.female);
-            sumM += m;
-            sumF += f;
+          const rows = list.map((item) => {
+            sumM += item.male;
+            sumF += item.female;
             return `
               <tr>
                 <td>${item.grade}학년</td>
-                <td>${isEditing ? `<input type="number" min="0" class="num-input" data-path="change" data-ckey="${def.key}" data-idx="${idx}" data-gender="male" value="${m}">` : m}</td>
-                <td>${isEditing ? `<input type="number" min="0" class="num-input" data-path="change" data-ckey="${def.key}" data-idx="${idx}" data-gender="female" value="${f}">` : f}</td>
-                <td><strong>${m + f}</strong></td>
+                <td>${item.male}</td>
+                <td>${item.female}</td>
+                <td><strong>${item.male + item.female}</strong></td>
               </tr>
             `;
           }).join('');
@@ -1626,7 +2125,6 @@
           </div>
         `).join('');
 
-        // 정원외 교직원
         const outOfQuotaHtml = isEditing
           ? state.staff.outOfQuota.map((o, idx) => `
               <span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;">
@@ -1636,7 +2134,6 @@
             `).join('')
           : state.staff.outOfQuota.map((o) => `${escapeHtml(o.name)} ${toNum(o.count)}명`).join(' · ');
 
-        // 교과별 교원 현황
         const subjectRowsHtml = state.staff.subjects.map((s, idx) => {
           const m = toNum(s.male);
           const f = toNum(s.female);
@@ -1671,6 +2168,7 @@
                 <div id="headerTime" class="header-time">조회 ${formatNow()}</div>
                 <div class="header-actions">
                   <button type="button" class="refresh-button" data-action="refresh">⟳ 새로고침</button>
+                  <button type="button" class="refresh-button" data-action="export-xlsx">📊 엑셀</button>
                   <button type="button" class="refresh-button ${isEditing ? 'is-active' : ''}" data-action="open-admin">${isEditing ? '🔓 수정 중' : '🔒 관리자'}</button>
                 </div>
               </div>
@@ -1680,9 +2178,10 @@
           <div class="wrapper">
             <div class="edit-toolbar">
               <div class="edit-toolbar-row">
-                <div class="edit-toolbar-title">🔓 관리자 수정 모드 (수정 후 [최신 index.html 저장] → GitHub 업로드)</div>
+                <div class="edit-toolbar-title">🔓 관리자 수정 모드 (대장·기초인원 수정 후 [최신 index.html 저장] → GitHub 덮어씌우기)</div>
                 <div class="edit-actions">
                   <button type="button" class="edit-btn primary" data-action="export-html">💾 최신 index.html 저장</button>
+                  <button type="button" class="edit-btn blue" data-action="export-xlsx">📊 엑셀(.xlsx) 다운로드</button>
                   <button type="button" class="edit-btn" data-action="print">🖨️ 인쇄</button>
                   <button type="button" class="edit-btn" data-action="open-pw-change">🔑 비밀번호 변경</button>
                   <button type="button" class="edit-btn" data-action="export-json">📤 백업(.json)</button>
@@ -1693,7 +2192,7 @@
               </div>
               <div class="edit-meta-bar">
                 <label><b>학년도:</b> <input type="text" class="txt-input" style="width:95px;" data-field="schoolYear" value="${escapeHtml(state.schoolYear)}"></label>
-                <span>• 각 학년 표 오른쪽 위의 <b>[📋 붙여넣기]</b>를 누르면 엑셀 반별 남·여 인원을 한 번에 채울 수 있습니다.</span>
+                <span>• 반별 표에는 <b>최초 기초 인원</b>을 입력하며, 위 <b>전입·전출·정원외 처리 대장</b>의 처리완료 내역이 자동 가감되어 최종 현원이 계산됩니다.</span>
               </div>
               ${diff !== 0 ? `<div class="edit-diff-note">💡 참고: 직종별 교원(교장·교감 제외 ${sf.teacherExclAdmin}명)과 교과별 합계(${sf.subjTotal}명)가 ${Math.abs(diff)}명 다릅니다. 2027년 교과 확정 시 맞춰 주세요.</div>` : ''}
             </div>
@@ -1705,12 +2204,14 @@
 
             <!-- 학적 현황 탭 -->
             <section id="studentPage" class="page ${activeTab === 'student' ? 'active' : ''}">
+              ${renderLedgerPanel()}
+
               <div class="pending-banner">
                 <div class="pending-message">
                   <div class="bell">🔔</div>
                   <div>
                     <div class="pending-title">학적 변동 예정</div>
-                    <div class="pending-description">전입·전출 예정 인원 · 현재 현원에는 미포함</div>
+                    <div class="pending-description">전입·전출 예정 인원 · 현재 현원에는 미포함 (관리 대장 자동 연동)</div>
                   </div>
                 </div>
 
@@ -1718,11 +2219,8 @@
                   <div class="round-icon"><span class="arrow-symbol">➜</span></div>
                   <div>
                     <div class="pending-label">전입 예정</div>
-                    ${isEditing
-                      ? `<div><input type="number" min="0" class="num-input" style="width:44px;" data-path="pendingIn" data-prop="count" value="${toNum(pIn.count)}">명</div>
-                         <div style="margin-top:3px;"><input type="text" class="txt-input" style="width:96px;" data-path="pendingIn" data-prop="grade" value="${escapeHtml(pIn.grade)}" placeholder="예정 없음"></div>`
-                      : `<div id="pendingIncomingCount" class="pending-number">${toNum(pIn.count)}명</div>
-                         <div id="pendingIncomingGrade" class="pending-grade">${escapeHtml(pIn.grade || '예정 없음')}</div>`}
+                    <div id="pendingIncomingCount" class="pending-number">${st.pendingIn.count}명</div>
+                    <div id="pendingIncomingGrade" class="pending-grade">${escapeHtml(st.pendingIn.gradeText)}</div>
                   </div>
                 </div>
 
@@ -1730,11 +2228,8 @@
                   <div class="round-icon"><span class="arrow-symbol">➜</span></div>
                   <div>
                     <div class="pending-label">전출 예정</div>
-                    ${isEditing
-                      ? `<div><input type="number" min="0" class="num-input" style="width:44px;" data-path="pendingOut" data-prop="count" value="${toNum(pOut.count)}">명</div>
-                         <div style="margin-top:3px;"><input type="text" class="txt-input" style="width:96px;" data-path="pendingOut" data-prop="grade" value="${escapeHtml(pOut.grade)}" placeholder="예정 없음"></div>`
-                      : `<div id="pendingOutgoingCount" class="pending-number">${toNum(pOut.count)}명</div>
-                         <div id="pendingOutgoingGrade" class="pending-grade">${escapeHtml(pOut.grade || '예정 없음')}</div>`}
+                    <div id="pendingOutgoingCount" class="pending-number">${st.pendingOut.count}명</div>
+                    <div id="pendingOutgoingGrade" class="pending-grade">${escapeHtml(st.pendingOut.gradeText)}</div>
                   </div>
                 </div>
               </div>
@@ -1747,7 +2242,7 @@
                     <div class="student-total">${st.total}명</div>
                     <div class="student-sex">남 ${st.totalMale}명 &nbsp;|&nbsp; 여 ${st.totalFemale}명</div>
                   </div>
-                  ${st.gradeTotals.map((gt) => `
+                  ${st.computedGrades.map((gt) => `
                     <div class="student-card g${gt.grade}">
                       <div class="student-label">${gt.grade}학년</div>
                       <div class="student-total">${gt.total}명</div>
@@ -1757,12 +2252,18 @@
                 </div>
 
                 <div class="class-section">
-                  <div class="class-section-title">▌ 학년·반별 현재 현원</div>
+                  <div class="class-section-title">
+                    <span>▌ 학년·반별 현재 현원</span>
+                    ${isEditing ? '<span style="font-size:11.5px;font-weight:700;color:#64748b;">(초록/빨강 뱃지 = 전입·전출·정원외 처리완료 자동 반영분)</span>' : ''}
+                  </div>
                   <div class="class-grid">${gradeBoxesHtml}</div>
                 </div>
 
                 <div class="movement-section">
-                  <div class="class-section-title">▌ 학적 변동 현황</div>
+                  <div class="class-section-title">
+                    <span>▌ 학적 변동 현황</span>
+                    ${isEditing ? '<span style="font-size:11.5px;font-weight:700;color:#64748b;">(위 전입·전출·정원외 처리 대장에서 자동 집계됨)</span>' : ''}
+                  </div>
                   <div class="movement-grid">${movementBoxesHtml}</div>
                 </div>
               </div>
@@ -1851,12 +2352,9 @@
           bodyNode.removeAttribute('style');
         }
 
-        const modalNodes = clone.querySelectorAll('.modal-backdrop');
-        modalNodes.forEach((m) => m.classList.remove('open'));
-        const pwInputs = clone.querySelectorAll('#adminPwInput, #newPw1, #newPw2');
-        pwInputs.forEach((inp) => inp.setAttribute('value', ''));
-        const errNodes = clone.querySelectorAll('#adminPwError, #pwChangeError');
-        errNodes.forEach((en) => { en.textContent = ''; });
+        clone.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+        clone.querySelectorAll('#adminPwInput, #newPw1, #newPw2').forEach((inp) => inp.setAttribute('value', ''));
+        clone.querySelectorAll('#adminPwError, #pwChangeError').forEach((en) => { en.textContent = ''; });
 
         const toastNode = clone.querySelector('#toast');
         if (toastNode) {
@@ -1907,7 +2405,7 @@
           showToast('붙여넣은 내용이 없습니다.');
           return;
         }
-        const gradeObj = state.student.grades[pasteTargetGrade];
+        const gradeObj = state.student.baseGrades[pasteTargetGrade];
         const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         let applied = 0;
 
@@ -1932,7 +2430,32 @@
         document.getElementById('pasteTextarea').value = '';
         persistLocal();
         render();
-        showToast(gradeObj.grade + '학년 ' + applied + '개 반 인원이 적용되었습니다.');
+        showToast(gradeObj.grade + '학년 ' + applied + '개 반 기초 인원이 적용되었습니다.');
+      }
+
+      function syncDraftFromDom() {
+        const dEl = document.getElementById('lfDate');
+        const tEl = document.getElementById('lfType');
+        const sEl = document.getElementById('lfStatus');
+        const gEl = document.getElementById('lfGrade');
+        const cEl = document.getElementById('lfClass');
+        const genEl = document.getElementById('lfGender');
+        const rEl = document.getElementById('lfReason');
+        const rcEl = document.getElementById('lfReasonCustom');
+        const aEl = document.getElementById('lfApply');
+        const mEl = document.getElementById('lfMemo');
+
+        if (dEl) formDraft.date = dEl.value;
+        if (tEl) formDraft.type = tEl.value;
+        if (sEl) formDraft.status = sEl.value;
+        if (gEl) formDraft.grade = toNum(gEl.value) || 1;
+        if (cEl) formDraft.classNo = toNum(cEl.value) || 1;
+        if (genEl) formDraft.gender = genEl.value;
+        if (rEl) {
+          formDraft.reason = rEl.value === '__custom__' ? (rcEl ? rcEl.value : '') : rEl.value;
+        }
+        if (aEl) formDraft.applyToCurrent = aEl.checked;
+        if (mEl) formDraft.memo = mEl.value;
       }
 
       document.addEventListener('click', (e) => {
@@ -1946,6 +2469,8 @@
         } else if (action === 'refresh') {
           render();
           showToast('화면을 새로고침했습니다.');
+        } else if (action === 'export-xlsx') {
+          downloadExcelWorkbook();
         } else if (action === 'open-admin') {
           if (isAdminAuthenticated) {
             isEditing = !isEditing;
@@ -1969,6 +2494,44 @@
           document.getElementById('pwChangeError').textContent = '';
           document.getElementById('pwChangeModal').classList.add('open');
           setTimeout(() => document.getElementById('newPw1').focus(), 50);
+        } else if (action === 'add-record') {
+          syncDraftFromDom();
+          if (!formDraft.reason.trim()) {
+            showToast('사유를 입력해 주세요.');
+            return;
+          }
+          state.student.records.unshift({
+            id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            date: formDraft.date || new Date().toISOString().slice(0, 10),
+            type: formDraft.type,
+            status: formDraft.status,
+            grade: formDraft.grade,
+            classNo: formDraft.classNo,
+            gender: formDraft.gender,
+            reason: formDraft.reason.trim(),
+            applyToCurrent: formDraft.applyToCurrent,
+            memo: formDraft.memo.trim()
+          });
+          formDraft.memo = '';
+          persistLocal();
+          render();
+          showToast('내역이 추가되어 학적 현황판에 자동 반영되었습니다!');
+        } else if (action === 'toggle-rec-status') {
+          const rec = state.student.records.find((r) => r.id === btn.dataset.id);
+          if (!rec) return;
+          rec.status = rec.status === '예정' ? '처리완료' : '예정';
+          persistLocal();
+          render();
+          showToast(rec.status === '처리완료' ? '처리완료로 전환되어 반 현원에 자동 반영되었습니다!' : '예정 상태로 되돌렸습니다.');
+        } else if (action === 'delete-rec') {
+          if (!confirm('이 변동 내역을 삭제할까요? (현황판 수치도 함께 자동 조정됩니다)')) return;
+          state.student.records = state.student.records.filter((r) => r.id !== btn.dataset.id);
+          persistLocal();
+          render();
+          showToast('내역이 삭제되었습니다.');
+        } else if (action === 'filter-ledger') {
+          ledgerFilter = btn.dataset.filter;
+          render();
         } else if (action === 'print') {
           document.body.classList.add('print-all');
           window.print();
@@ -1982,14 +2545,14 @@
         } else if (action === 'reset-data') {
           if (confirm('수정 중인 내용을 지우고 파일의 기본값으로 복원할까요?')) {
             try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
-            state = deepClone(EMBEDDED_DATA);
+            state = normalizeState(EMBEDDED_DATA);
             render();
             showToast('기본값으로 복원되었습니다.');
           }
         } else if (action === 'open-paste') {
           pasteTargetGrade = parseInt(btn.dataset.gi, 10);
-          const g = state.student.grades[pasteTargetGrade];
-          document.getElementById('pasteModalTitle').textContent = g.grade + '학년(' + g.classes.length + '학급) 엑셀 인원 붙여넣기';
+          const g = state.student.baseGrades[pasteTargetGrade];
+          document.getElementById('pasteModalTitle').textContent = g.grade + '학년(' + g.classes.length + '학급) 기초 인원 엑셀 붙여넣기';
           document.getElementById('pasteTextarea').value = '';
           document.getElementById('pasteModal').classList.add('open');
           setTimeout(() => document.getElementById('pasteTextarea').focus(), 50);
@@ -1998,6 +2561,27 @@
 
       document.addEventListener('change', (e) => {
         const el = e.target;
+
+        // 대장 입력 폼 동적 연동
+        if (el.id === 'lfType') {
+          syncDraftFromDom();
+          const presets = REASON_PRESETS[formDraft.type] || ['기타'];
+          formDraft.reason = presets[0];
+          if (formDraft.type === '정원외') formDraft.status = '처리완료';
+          render();
+          return;
+        }
+        if (el.id === 'lfGrade' || el.id === 'lfReason') {
+          syncDraftFromDom();
+          if (el.id === 'lfReason' && el.value === '__custom__') formDraft.reason = '';
+          render();
+          return;
+        }
+        if (['lfDate', 'lfStatus', 'lfClass', 'lfGender', 'lfReasonCustom', 'lfApply', 'lfMemo'].includes(el.id)) {
+          syncDraftFromDom();
+          return;
+        }
+
         if (el.id === 'jsonFileInput') {
           const file = el.files && el.files[0];
           if (!file) return;
@@ -2009,7 +2593,7 @@
                 alert('올바른 백업 파일(.json)이 아닙니다.');
                 return;
               }
-              state = imported;
+              state = normalizeState(imported);
               persistLocal();
               render();
               showToast('백업 파일을 불러왔습니다.');
@@ -2033,12 +2617,7 @@
         if (!path) return;
 
         if (path === 'grade') {
-          state.student.grades[parseInt(el.dataset.gi, 10)].classes[parseInt(el.dataset.ci, 10)][el.dataset.gender] = toNum(el.value);
-        } else if (path === 'change') {
-          state.student.changes[el.dataset.ckey][parseInt(el.dataset.idx, 10)][el.dataset.gender] = toNum(el.value);
-        } else if (path === 'pendingIn' || path === 'pendingOut') {
-          const prop = el.dataset.prop;
-          state.student[path][prop] = prop === 'count' ? toNum(el.value) : el.value;
+          state.student.baseGrades[parseInt(el.dataset.gi, 10)].classes[parseInt(el.dataset.ci, 10)][el.dataset.gender] = toNum(el.value);
         } else if (path === 'job') {
           state.staff.jobs[parseInt(el.dataset.idx, 10)].count = toNum(el.value);
         } else if (path === 'outOfQuota') {
@@ -2060,7 +2639,7 @@
           document.getElementById('adminModal').classList.remove('open');
           document.getElementById('adminPwInput').value = '';
           render();
-          showToast('관리자 인증 완료! 현황을 수정할 수 있습니다.');
+          showToast('관리자 인증 완료! 대장과 현황을 수정할 수 있습니다.');
         } else {
           document.getElementById('adminPwError').textContent = '관리자 비밀번호가 일치하지 않습니다.';
           document.getElementById('adminPwInput').select();
