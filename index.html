@@ -434,17 +434,21 @@
       font-size: 12px;
     }
 
-    /* 한 줄 가독성 향상을 위한 은은한 줄 간 색상 구분 (짝수 행) */
+    /* 한 줄 가독성 향상을 위한 뚜렷하고 은은한 줄 간 색상 구분 (짝수 행) */
+    tbody tr:nth-child(odd) td {
+      background: #ffffff;
+    }
+
     tbody tr:nth-child(even) td {
-      background: #f7fafd;
+      background: #e9f2fb;
     }
 
     tbody tr:hover td {
-      background: #eef5fc;
+      background: #d9e9fa;
     }
 
     .grade-total td {
-      background: #f0f5fa !important;
+      background: #e2edf8 !important;
       font-weight: 900;
     }
 
@@ -625,16 +629,20 @@
       font-size: 13px;
     }
 
+    .subject-wrap tbody tr:nth-child(odd) td {
+      background: #ffffff;
+    }
+
     .subject-wrap tbody tr:nth-child(even) td {
-      background: #f6faff;
+      background: #e9f2fb;
     }
 
     .subject-wrap tbody tr:hover td {
-      background: #eaf3fc;
+      background: #d9e9fa;
     }
 
     .subject-wrap .total-row td {
-      background: #eaf2fb !important;
+      background: #dbe9f8 !important;
       color: #0d417e;
       font-weight: 900;
     }
@@ -1154,8 +1162,8 @@
   <!-- 내장 현황 데이터 (담당자가 수정 후 '최신 index.html 저장'을 누르면 이 부분만 자동 갱신됩니다) -->
   <script id="app-data" type="application/json">
 {
-  "version": "2027.4",
-  "savedAt": 1798686000000,
+  "version": "2027.5",
+  "savedAt": 1798687500000,
   "adminHash": "b5f880062feeed82c0bec07c5d6523047cfd3b163b6ac5cbf71a9430698df45c",
   "schoolName": "신길중학교",
   "schoolYear": "2027학년도",
@@ -1207,7 +1215,7 @@
       { "name": "교감", "count": 1, "type": "teacher" },
       { "name": "수석", "count": 0, "type": "teacher" },
       { "name": "담임", "count": 22, "type": "teacher" },
-      { "name": "교담", "count": 16, "type": "teacher" },
+      { "name": "교과전담", "count": 16, "type": "teacher" },
       { "name": "보건", "count": 1, "type": "teacher" },
       { "name": "전문상담", "count": 1, "type": "teacher" },
       { "name": "특수", "count": 2, "type": "teacher" },
@@ -1596,6 +1604,11 @@
         }
         if (!Array.isArray(s.student.records)) {
           s.student.records = [];
+        }
+        if (s.staff && Array.isArray(s.staff.jobs)) {
+          s.staff.jobs.forEach((j) => {
+            if (j.name === '교담') j.name = '교과전담';
+          });
         }
         return s;
       }
